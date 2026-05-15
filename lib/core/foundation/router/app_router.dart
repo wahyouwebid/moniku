@@ -7,6 +7,7 @@ import '../../../features/transaction/presentation/pages/transaction_list_page.d
 import '../../../features/transaction/presentation/pages/transaction_form_page.dart';
 import '../../../features/savings/presentation/pages/savings_list_page.dart';
 import '../../../features/savings/presentation/pages/savings_form_page.dart';
+import '../../../features/notes/presentation/pages/notes_page.dart';
 import '../../../features/settings/presentation/pages/settings_page.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -42,6 +43,14 @@ final GoRouter appRouter = GoRouter(
             GoRoute(
               path: RouteNames.savings,
               builder: (context, state) => const SavingsListPage(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: RouteNames.notes,
+              builder: (context, state) => const NotesPage(),
             ),
           ],
         ),

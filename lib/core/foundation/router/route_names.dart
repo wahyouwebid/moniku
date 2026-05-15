@@ -5,6 +5,7 @@ class RouteNames {
   static const String home = '/home';
   static const String transaction = '/transaction';
   static const String savings = '/savings';
+  static const String notes = '/notes';
   static const String settings = '/settings';
   static const String addTransaction = '/transaction/add';
   static const String editTransaction = '/transaction/edit/:id';

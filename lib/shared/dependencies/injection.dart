@@ -18,12 +18,19 @@ import '../../features/savings/domain/usecases/create_savings_goal_use_case.dart
 import '../../features/savings/domain/usecases/update_savings_goal_use_case.dart';
 import '../../features/savings/domain/usecases/delete_savings_goal_use_case.dart';
 import '../../features/savings/domain/usecases/get_total_savings_use_case.dart';
+import '../../features/notes/data/repositories/note_link_repository_impl.dart';
+import '../../features/notes/data/repositories/note_item_repository_impl.dart';
+import '../../features/notes/data/repositories/note_plan_repository_impl.dart';
+import '../../features/notes/domain/repositories/note_link_repository.dart';
+import '../../features/notes/domain/repositories/note_item_repository.dart';
+import '../../features/notes/domain/repositories/note_plan_repository.dart';
+import '../../features/notes/domain/usecases/note_link_use_cases.dart';
+import '../../features/notes/domain/usecases/note_item_use_cases.dart';
+import '../../features/notes/domain/usecases/note_plan_use_cases.dart';
 
 final getIt = GetIt.instance;
 
 /// Wires up all dependencies following Dependency Inversion Principle.
-/// High-level modules depend on abstractions (repositories / use cases),
-/// not on concrete DB implementations.
 Future<void> configureDependencies() async {
   // ── Database (Singleton) ──────────────────────────────────────────────────
   final db = AppDatabase();
@@ -32,6 +39,9 @@ Future<void> configureDependencies() async {
   // ── DAOs (Singleton — provided by AppDatabase) ────────────────────────────
   getIt.registerSingleton(db.transactionDao);
   getIt.registerSingleton(db.savingsGoalDao);
+  getIt.registerSingleton(db.noteLinkDao);
+  getIt.registerSingleton(db.noteItemDao);
+  getIt.registerSingleton(db.notePlanDao);
 
   // ── Repositories (abstraction ← implementation) ───────────────────────────
   getIt.registerLazySingleton<TransactionRepository>(
@@ -39,6 +49,15 @@ Future<void> configureDependencies() async {
   );
   getIt.registerLazySingleton<SavingsRepository>(
     () => SavingsRepositoryImpl(getIt()),
+  );
+  getIt.registerLazySingleton<NoteLinkRepository>(
+    () => NoteLinkRepositoryImpl(getIt()),
+  );
+  getIt.registerLazySingleton<NoteItemRepository>(
+    () => NoteItemRepositoryImpl(getIt()),
+  );
+  getIt.registerLazySingleton<NotePlanRepository>(
+    () => NotePlanRepositoryImpl(getIt()),
   );
 
   // ── Transaction Use Cases ─────────────────────────────────────────────────
@@ -86,5 +105,26 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton(
     () => GetTotalSavingsUseCase(getIt<SavingsRepository>()),
   );
+
+  // ── Notes – Link Use Cases ────────────────────────────────────────────────
+  getIt.registerLazySingleton(() => GetAllLinksUseCase(getIt<NoteLinkRepository>()));
+  getIt.registerLazySingleton(() => GetLinkByIdUseCase(getIt<NoteLinkRepository>()));
+  getIt.registerLazySingleton(() => CreateLinkUseCase(getIt<NoteLinkRepository>()));
+  getIt.registerLazySingleton(() => UpdateLinkUseCase(getIt<NoteLinkRepository>()));
+  getIt.registerLazySingleton(() => DeleteLinkUseCase(getIt<NoteLinkRepository>()));
+
+  // ── Notes – Note Use Cases ────────────────────────────────────────────────
+  getIt.registerLazySingleton(() => GetAllNotesUseCase(getIt<NoteItemRepository>()));
+  getIt.registerLazySingleton(() => GetNoteByIdUseCase(getIt<NoteItemRepository>()));
+  getIt.registerLazySingleton(() => CreateNoteUseCase(getIt<NoteItemRepository>()));
+  getIt.registerLazySingleton(() => UpdateNoteUseCase(getIt<NoteItemRepository>()));
+  getIt.registerLazySingleton(() => DeleteNoteUseCase(getIt<NoteItemRepository>()));
+
+  // ── Notes – Plan Use Cases ────────────────────────────────────────────────
+  getIt.registerLazySingleton(() => GetAllPlansUseCase(getIt<NotePlanRepository>()));
+  getIt.registerLazySingleton(() => GetPlanByIdUseCase(getIt<NotePlanRepository>()));
+  getIt.registerLazySingleton(() => CreatePlanUseCase(getIt<NotePlanRepository>()));
+  getIt.registerLazySingleton(() => UpdatePlanUseCase(getIt<NotePlanRepository>()));
+  getIt.registerLazySingleton(() => DeletePlanUseCase(getIt<NotePlanRepository>()));
 }
 
