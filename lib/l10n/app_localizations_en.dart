@@ -354,7 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDeveloper => 'Developer';
 
   @override
-  String get settingsDeveloperName => 'Yugardena';
+  String get settingsDeveloperName => 'wahyou.web.id';
 
   @override
   String get settingsGeneral => 'General';

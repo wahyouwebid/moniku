@@ -791,7 +791,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDeveloperName.
   ///
   /// In en, this message translates to:
-  /// **'Yugardena'**
+  /// **'wahyou.web.id'**
   String get settingsDeveloperName;
 
   /// No description provided for @settingsGeneral.
